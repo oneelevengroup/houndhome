@@ -17,6 +17,8 @@ export default {
       fontSize: {
         // Type scale from CLAUDE.md §2
         display: ['3.5rem', { lineHeight: '1.08', letterSpacing: '0.02em' }],
+        hero: ['clamp(2.5rem, 5.2vw, 4.75rem)', { lineHeight: '1.04' }],
+        section: ['clamp(2.1rem, 4vw, 3.5rem)', { lineHeight: '1.1' }],
         h1: ['2.5rem', { lineHeight: '1.1' }],
         h2: ['1.75rem', { lineHeight: '1.2' }],
         h3: ['1.25rem', { lineHeight: '1.3' }],

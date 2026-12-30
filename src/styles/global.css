@@ -145,16 +145,42 @@
   }
 }
 
-@layer utilities {
-  /* The signature house-arch silhouette as a clip-path. A peaked roofline over
-     a rounded-bottom body, echoing the logo. Used to mask imagery. */
-  .clip-house {
-    clip-path: polygon(
-      50% 0%,
-      100% 34%,
-      100% 100%,
-      0% 100%,
-      0% 34%
-    );
+/* The signature: the logo's roofline, used to cut photos, panels and bands. */
+@layer components {
+  .house-cut {
+    clip-path: polygon(50% 0, 100% 27%, 100% 100%, 0 100%, 0 27%);
+  }
+  .house-row {
+    clip-path: polygon(50% 0, 100% 5rem, 100% 100%, 0 100%, 0 5rem);
+  }
+  @media (min-width: 768px) {
+    .house-row {
+      clip-path: polygon(50% 0, 100% 7.5rem, 100% 100%, 0 100%, 0 7.5rem);
+    }
+  }
+  .roof-top {
+    clip-path: polygon(50% 0, 100% 7vw, 100% 100%, 0 100%, 0 7vw);
+  }
+
+  .finder-option span {
+    @apply inline-block cursor-pointer rounded-full border border-teal/50 bg-white px-5 py-2.5 font-medium text-teal transition-colors duration-200;
+  }
+  .finder-option span:hover {
+    @apply border-teal bg-cream;
+  }
+  .finder-option input:checked + span {
+    @apply border-teal bg-teal text-cream;
+  }
+  .finder-option input:focus-visible + span {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+
+  .field > span {
+    @apply mb-2 block font-semibold text-teal;
+  }
+  .field input,
+  .field textarea {
+    @apply w-full rounded-lg border border-teal/45 bg-white px-4 py-3 text-ink;
   }
 }

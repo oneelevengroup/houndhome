@@ -24,7 +24,8 @@ npm run preview  # preview the production build
 ```
 src/
   data/        site.ts (NAP + embed URLs), services.ts, faq.ts, testimonials.ts
-  components/  Header, Footer, HouseArch (signature frame), ServiceCard,
+  components/  Header, Footer, HousePhoto + HouseRow (signature rooflines), ProgramFinder,
+               InquiryForm (texts Taylor until HoneyBook is connected),
                EmbedSlot, EmailSignup, CTASection, PageHero, LineIcon
   layouts/     BaseLayout.astro (SEO meta, JSON-LD schema, fonts, reveal)
   pages/       index, about, services/ (+ [program].astro), investment,
@@ -36,7 +37,9 @@ public/
 ## Before launch — wire these up
 
 All live in **`src/data/site.ts`** unless noted. They are clearly marked and the
-UI shows honest placeholders until each is set (no silently-broken forms).
+UI hides or swaps each piece until it is set, so visitors never see a placeholder.
+Placeholder testimonials and Meet the Pack dogs never render: add real quotes
+(`placeholder` removed) and real `image` paths and they appear on their own.
 
 ### Coming-soon phase (current)
 
@@ -61,7 +64,7 @@ keep building behind the landing.
 | HoneyBook contact form | `site.ts` `embeds.honeybookContact` | Contact page |
 | Calendly scheduler | `site.ts` `embeds.calendly` | Booking step 2 |
 | Brevo email capture | `site.ts` `embeds.brevoSignup` | Footer + inline offers |
-| Real photos | swap into `<HouseArch image="…" />` | Brand shoot pending (§9) |
+| Real photos | swap into `src/pages/gallery.astro` photos list, `<HousePhoto src="…" />` | Brand shoot pending (§9) |
 | Service-area towns | `BaseLayout.astro` schema `areaServed` | Confirm with Taylor (§9) |
 | Reversed (cream) logo | header on teal | Post-launch (§9) |
 | Privacy / Terms copy | `pages/privacy.astro`, `pages/terms.astro` | OEG to provide |

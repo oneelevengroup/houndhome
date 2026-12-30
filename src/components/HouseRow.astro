@@ -1,0 +1,32 @@
+---
+// Play, Stay, Train as a row of houses. The site's signature moment: the three
+// rooflines form one continuous skyline across the page.
+import { pillars } from '../data/services';
+import LineIcon from './LineIcon.astro';
+interface Props { onPage?: boolean }
+const { onPage = false } = Astro.props;
+const look = {
+  play: { bg: 'bg-sage', text: 'text-teal-deep' },
+  stay: { bg: 'bg-teal', text: 'text-cream' },
+  train: { bg: 'bg-[#E3CDB1]', text: 'text-teal-deep' },
+} as const;
+---
+
+<div class="grid md:grid-cols-3">
+  {
+    pillars.map((p) => (
+      <a
+        href={onPage ? `#${p.key}` : `/services#${p.key}`}
+        class={`house-row group flex flex-col items-center px-8 pb-14 pt-[7.5rem] text-center md:min-h-[31rem] md:pt-[10rem] ${look[p.key].bg} ${look[p.key].text}`}
+      >
+        <LineIcon name={p.icon} class="h-12 w-12" />
+        <h3 class="mt-4 text-[2.75rem] leading-none text-current lg:text-[3.5rem]">{p.word}</h3>
+        <p class="mt-3 font-semibold">{p.title}{p.status === 'soon' && ', coming soon'}</p>
+        <p class="mt-4 max-w-[19rem]">{p.summary}</p>
+        <span class="mt-auto pt-7 font-semibold underline decoration-1 underline-offset-[6px] group-hover:decoration-2">
+          {p.status === 'soon' ? 'What it will be like' : 'See the programs'}
+        </span>
+      </a>
+    ))
+  }
+</div>

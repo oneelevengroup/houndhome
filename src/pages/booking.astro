@@ -1,25 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 import EmbedSlot from '../components/EmbedSlot.astro';
+import InquiryForm from '../components/InquiryForm.astro';
 import { site } from '../data/site';
-
+const { honeybookInquiry, calendly } = site.embeds;
 const steps = [
-  {
-    n: '1',
-    title: 'Tell me about your dog',
-    body: 'Share a few details through a short, friendly inquiry form. The more I know going in, the more useful our conversation will be.',
-  },
-  {
-    n: '2',
-    title: 'We talk it through',
-    body: 'Book a quick consultation. We’ll talk about your dog, your goals, and what’s actually going on, no scripts and no pressure.',
-  },
-  {
-    n: '3',
-    title: 'We match you to the right program',
-    body: 'Together we land on the program that makes sense for where you and your dog are today. Honest guidance, every time.',
-  },
+  { title: 'Tell me about your dog', body: 'A few details is plenty. The good, the bad, and the thing that made you look me up.' },
+  { title: 'We talk it through', body: 'A quick consultation about your dog, your goals, and what’s going on. No scripts.' },
+  { title: 'We pick the right program', body: 'I’ll tell you what I’d do and what the investment is. Then it’s up to you.' },
 ];
 ---
 
@@ -27,80 +15,41 @@ const steps = [
   title="Booking"
   description="Reaching out should be the easy part. Tell me about your dog, book a consultation, and we'll find the program that fits."
 >
-  <PageHero
-    eyebrow="Booking"
-    title="Let’s find the right fit for your dog."
-    intro="Reaching out should be the easy part. Tell me a little about your dog, book a quick consultation, and I will help you choose the program that actually makes sense for where you both are. No pressure, no scripts, just a conversation."
-  />
-
-  <!-- Three honest steps -->
-  <section class="px-5 pt-14 sm:px-8 sm:pt-20">
-    <ol class="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
-      {
-        steps.map((s) => (
-          <li class="reveal rounded-2xl border border-ink/8 bg-white p-7 shadow-card">
-            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-teal font-display text-h3 text-cream">
-              {s.n}
-            </span>
-            <h2 class="mt-4 font-display text-h3 text-teal">{s.title}</h2>
-            <p class="mt-2 text-caption text-ink/75">{s.body}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <!-- Step 1 embed: HoneyBook inquiry -->
-  <section class="px-5 pt-16 sm:px-8 sm:pt-24" id="inquiry">
-    <div class="mx-auto max-w-3xl">
-      <div class="reveal mb-6 text-center">
-        <p class="label-caps text-camel">Step one</p>
-        <h2 class="mt-2 font-display text-h1 text-teal">Tell me about your dog</h2>
-        <p class="mx-auto mt-3 max-w-xl text-body text-ink/75">
-          A short inquiry to get us started. Prefer a longer questionnaire? It’s
-          built into the same intake once you reach out.
+  <section class="bg-sage-soft px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <div>
+        <h1 class="text-section text-teal">Let’s find the right fit for your dog.</h1>
+        <p class="mt-6 max-w-prose text-[1.125rem] text-ink/85">
+          Reaching out should be the easy part. No pressure, just a conversation.
         </p>
+        <p class="mt-6 text-[1.125rem]">Rather just call?
+          <a href={site.phoneHref} class="whitespace-nowrap font-semibold text-teal underline underline-offset-[6px]">{site.phone}</a>
+        </p>
+        <h2 class="mt-12 text-[1.75rem] normal-case tracking-normal">What happens next</h2>
+        <ol class="mt-5 space-y-6">
+          {steps.map((s, i) => (
+            <li class="grid grid-cols-[2.25rem_1fr]">
+              <span class="font-display text-[1.75rem] leading-none text-teal">{i + 1}</span>
+              <div><h3 class="text-[1.25rem]">{s.title}</h3><p class="mt-1 text-ink/85">{s.body}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div class="reveal">
-        <EmbedSlot
-          type="honeybook"
-          src={site.embeds.honeybookInquiry}
-          title="Start your inquiry"
-          height={760}
-        />
+      <div id="inquiry" class="self-start rounded-lg bg-cream p-6 sm:p-10">
+        <h2 class="mb-7 text-[2rem] normal-case leading-tight tracking-normal">Tell me about your dog</h2>
+        {honeybookInquiry ? <EmbedSlot type="honeybook" src={honeybookInquiry} title="Start your inquiry" height={760} /> : <InquiryForm />}
       </div>
     </div>
   </section>
 
-  <!-- Step 2 embed: Calendly consult -->
-  <section class="px-5 pt-16 sm:px-8 sm:pt-24" id="consult">
-    <div class="mx-auto max-w-3xl">
-      <div class="reveal mb-6 text-center">
-        <p class="label-caps text-camel">Step two</p>
-        <h2 class="mt-2 font-display text-h1 text-teal">Book your consultation</h2>
-        <p class="mx-auto mt-3 max-w-xl text-body text-ink/75">
-          Pick a time that works for you. We’ll talk it through and figure out
-          the right next step together.
-        </p>
-      </div>
-      <div class="reveal">
-        <EmbedSlot
-          type="calendly"
-          src={site.embeds.calendly}
-          title="Schedule a consult"
-          height={700}
-        />
-      </div>
-    </div>
-  </section>
-
-  <section class="px-5 pt-16 sm:px-8 sm:pt-20">
-    <p class="reveal mx-auto max-w-xl text-center text-caption text-ink/60">
-      Prefer to talk first? Call or text
-      <a href={site.phoneHref} class="link-underline">{site.phone}</a>. I’d love to
-      hear about your dog.
-    </p>
-  </section>
-
-  <div class="pt-12"></div>
+  {
+    calendly && (
+      <section class="px-5 pt-16 sm:px-8 sm:pt-24" id="consult">
+        <div class="mx-auto max-w-4xl">
+          <h2 class="mb-8 text-section">Ready to pick a time?</h2>
+          <EmbedSlot type="calendly" src={calendly} title="Schedule a consult" height={700} />
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

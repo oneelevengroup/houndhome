@@ -1,0 +1,9 @@
+---
+// A photo cut to the shape of a house: the peaked roofline from the logo.
+interface Props { src: string; alt: string; class?: string; eager?: boolean; position?: string }
+const { src, alt, class: className = '', eager = false, position = '50% 50%' } = Astro.props;
+---
+
+<div class={`house-cut overflow-hidden ${className}`}>
+  <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class="h-full w-full object-cover" style={`object-position:${position}`} />
+</div>

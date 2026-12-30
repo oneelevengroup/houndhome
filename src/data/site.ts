@@ -46,12 +46,11 @@ export const site = {
 // NOTE: during the coming-soon phase, "/" is the landing page and the full home
 // lives at "/home". Revert Home's href to "/" at launch (see README).
 export const nav = [
-  { label: 'Home', href: '/home' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Investment', href: '/investment' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'Testimonials', href: '/testimonials' },
+  // Add Testimonials back here once real quotes are in testimonials.ts.
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
 ];

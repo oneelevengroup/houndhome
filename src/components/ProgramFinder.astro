@@ -1,0 +1,77 @@
+---
+// "What program do you suggest?" is one of the questions Taylor answers most
+// (intake Q13). Three taps gives a starting point and a text ready to send.
+import { site } from '../data/site';
+const questions = [
+  { key: 'age', q: 'How old is your dog?', a: [['puppy', 'Still a puppy'], ['grown', 'Teenager or grown']] },
+  { key: 'need', q: 'What do you need help with most?', a: [['start', 'Good manners and a solid start'], ['behavior', 'Fear, anxiety, or reactivity'], ['care', 'Daycare or boarding'], ['breeder', 'I’m a breeder']] },
+  { key: 'stay', q: 'Could your dog stay here for a few weeks?', a: [['yes', 'Yes'], ['no', 'I’d rather work from home'], ['unsure', 'Not sure yet']] },
+];
+---
+
+<program-finder class="block" data-phone={site.phoneHref.replace('tel:', '')}>
+  <form class="space-y-9">
+    {
+      questions.map((item) => (
+        <fieldset data-key={item.key}>
+          <legend class="font-display text-[1.5rem] leading-tight text-teal">{item.q}</legend>
+          <div class="mt-4 flex flex-wrap gap-3">
+            {item.a.map(([value, label]) => (
+              <label class="finder-option">
+                <input type="radio" name={item.key} value={value} class="sr-only" />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </form>
+  <div class="mt-10 border-t border-teal/25 pt-8" aria-live="polite">
+    <p data-empty class="text-ink/80">Answer all three and I’ll point you to a place to start.</p>
+    <div data-result hidden>
+      <h3 data-name class="text-[2rem] leading-tight"></h3>
+      <p data-why class="mt-3 max-w-prose"></p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a data-text class="btn btn-primary">Text Taylor about this</a>
+        <a data-link class="font-semibold text-teal underline underline-offset-[6px]">Read about it first</a>
+      </div>
+    </div>
+  </div>
+</program-finder>
+
+<script>
+  type Pick = { name: string; slug: string; why: string };
+  const picks: Record<string, Pick> = {
+    breeder: { name: 'Breeder Packages', slug: 'breeder-packages', why: 'Discounted puppy programs for your litters, plus virtual material for the families taking them home.' },
+    care: { name: 'Daycare and boarding', slug: 'daycare', why: 'Structured days with one-on-one time, trail walks, and an evening brush-out. Text me and I’ll tell you what’s open right now.' },
+    virtual: { name: 'Virtual One-on-One Sessions', slug: 'virtual-sessions', why: 'We work together over video, on your dog, in your own house. It’s a good way to start if a stay isn’t right for you.' },
+    behavior: { name: 'Behavioral Modification Stay & Train', slug: 'behavioral-modification', why: 'We start with why it’s happening, then build a plan around your dog. I’ll be honest with you about what’s realistic.' },
+    puppy: { name: 'The 3 or 4-Week Puppy Program', slug: 'puppy-program-3-week', why: 'The best time to build good habits is before the hard ones show up. We’ll pick three or four weeks together.' },
+    train: { name: 'Stay & Train', slug: 'stay-and-train', why: 'Three, four, or six weeks living and learning here. We’ll choose the length together based on your dog and your goals.' },
+  };
+  class ProgramFinder extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const breederAsk = form.querySelector<HTMLElement>('[data-key="stay"]')!;
+      form.addEventListener('change', () => {
+        const d = new FormData(form);
+        const age = d.get('age'), need = d.get('need'), stay = d.get('stay');
+        const skipStay = need === 'breeder' || need === 'care';
+        breederAsk.hidden = skipStay;
+        const ready = need === 'breeder' || (age && need && (stay || skipStay));
+        this.querySelector<HTMLElement>('[data-empty]')!.hidden = Boolean(ready);
+        this.querySelector<HTMLElement>('[data-result]')!.hidden = !ready;
+        if (!ready) return;
+        const key = skipStay ? String(need) : stay === 'no' ? 'virtual' : need === 'behavior' ? 'behavior' : age === 'puppy' ? 'puppy' : 'train';
+        const p = picks[key];
+        this.querySelector('[data-name]')!.textContent = p.name;
+        this.querySelector('[data-why]')!.textContent = p.why;
+        this.querySelector<HTMLAnchorElement>('[data-link]')!.href = `/services/${p.slug}`;
+        const body = encodeURIComponent(`Hi Taylor! I was on your website and I'm interested in ${p.name}. My dog's name is `);
+        this.querySelector<HTMLAnchorElement>('[data-text]')!.href = `sms:${this.dataset.phone}?&body=${body}`;
+      });
+    }
+  }
+  customElements.define('program-finder', ProgramFinder);
+</script>

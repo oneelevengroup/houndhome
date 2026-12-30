@@ -1,0 +1,50 @@
+---
+// Stand-in inquiry form until Taylor's HoneyBook form is connected. No backend:
+// it writes the message and opens it as a text to Taylor, or copies it.
+// Booking and Contact swap to the HoneyBook embed as soon as its URL is set.
+import { site } from '../data/site';
+---
+
+<inquiry-form class="block" data-phone={site.phoneHref.replace('tel:', '')}>
+  <form class="grid gap-6 sm:grid-cols-2">
+    <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+    <label class="field"><span>Your dog’s name</span><input name="dog" autocomplete="off" required /></label>
+    <label class="field"><span>Breed or best guess</span><input name="breed" autocomplete="off" /></label>
+    <label class="field"><span>Age</span><input name="age" autocomplete="off" /></label>
+    <label class="field sm:col-span-2"><span>What’s going on, and what are you hoping for?</span><textarea name="about" rows="5" required></textarea></label>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 sm:col-span-2">
+      <button type="submit" class="btn btn-primary">Text this to Taylor</button>
+      <button type="button" data-copy class="font-semibold text-teal underline underline-offset-[6px]">Copy the message</button>
+    </div>
+    <p data-status class="text-ink/80 sm:col-span-2" aria-live="polite">This opens a text to {site.phone} with everything filled in. On a computer, copy the message and send it from your phone.</p>
+  </form>
+</inquiry-form>
+
+<script>
+  class InquiryForm extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const status = this.querySelector('[data-status]')!;
+      const message = () => {
+        const v = (k: string) => String(new FormData(form).get(k) ?? '').trim();
+        const details = [v('breed'), v('age')].filter(Boolean).join(', ');
+        return `Hi Taylor! I'm ${v('name')} and my dog is ${v('dog')}${details ? ` (${details})` : ''}. ${v('about')}`;
+      };
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.location.href = `sms:${this.dataset.phone}?&body=${encodeURIComponent(message())}`;
+        status.textContent = 'Your text should be open now. Hit send there and it’s on its way to Taylor.';
+      });
+      this.querySelector('[data-copy]')!.addEventListener('click', async () => {
+        if (!form.reportValidity()) return;
+        try {
+          await navigator.clipboard.writeText(message());
+          status.textContent = 'Copied. Paste it into a text to (336) 325-0846.';
+        } catch {
+          status.textContent = 'Your browser blocked copying. Call or text (336) 325-0846 instead.';
+        }
+      });
+    }
+  }
+  customElements.define('inquiry-form', InquiryForm);
+</script>

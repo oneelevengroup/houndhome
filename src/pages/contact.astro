@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
 import EmbedSlot from '../components/EmbedSlot.astro';
 import LineIcon from '../components/LineIcon.astro';
 import { site } from '../data/site';
@@ -8,7 +9,7 @@ import { site } from '../data/site';
 
 <BaseLayout
   title="Contact"
-  description="Reach Hound & Home in Ararat, VA. Call, email, or send a message and we'll be in touch."
+  description="Reach Hound & Home in Ararat, VA. Call, text, or send a message and we'll be in touch."
 >
   <PageHero
     eyebrow="Contact"
@@ -17,7 +18,7 @@ import { site } from '../data/site';
   />
 
   <section class="px-5 pt-14 sm:px-8 sm:pt-20">
-    <div class="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+    <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
       <!-- Details -->
       <div class="reveal space-y-7">
         <div class="flex gap-4">
@@ -26,8 +27,8 @@ import { site } from '../data/site';
           </span>
           <div>
             <h2 class="font-display text-h3 text-teal">Visit</h2>
-            <p class="mt-1 text-caption text-ink/75">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</p>
-            <p class="mt-1 text-caption text-ink/55">Near the Mount Airy, NC border. Board-and-train families travel here.</p>
+            <p class="mt-1 text-base text-ink/75">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</p>
+            <p class="mt-1 text-base text-ink/75">Near the Mount Airy, NC border. Board-and-train families travel here.</p>
           </div>
         </div>
 
@@ -37,10 +38,9 @@ import { site } from '../data/site';
           </span>
           <div>
             <h2 class="font-display text-h3 text-teal">Call or text</h2>
-            <p class="mt-1 text-caption">
+            <p class="mt-1 text-base">
               <a href={site.phoneHref} class="link-underline">{site.phone}</a>
             </p>
-            <p class="mt-1 text-caption text-ink/55">Email address coming soon.</p>
           </div>
         </div>
 
@@ -50,12 +50,12 @@ import { site } from '../data/site';
           </span>
           <div>
             <h2 class="font-display text-h3 text-teal">Hours</h2>
-            <ul class="mt-1 space-y-0.5 text-caption text-ink/75">
+            <ul class="mt-1 space-y-0.5 text-base text-ink/75">
               {
                 site.hours.map((h) => (
                   <li class="flex justify-between gap-6">
                     <span>{h.days}</span>
-                    <span class="text-ink/55">{h.time}</span>
+                    <span class="text-ink/75">{h.time}</span>
                   </li>
                 ))
               }
@@ -66,15 +66,9 @@ import { site } from '../data/site';
 
       <!-- HoneyBook contact form -->
       <div class="reveal">
-        <EmbedSlot
-          type="honeybook"
-          src={site.embeds.honeybookContact}
-          title="Send a message"
-          height={620}
-        />
+        {site.embeds.honeybookContact ? <EmbedSlot type="honeybook" src={site.embeds.honeybookContact} title="Send a message" height={620} /> : <InquiryForm />}
       </div>
     </div>
   </section>
-
-  <div class="pt-20"></div>
+  <div class="pt-24"></div>
 </BaseLayout>
