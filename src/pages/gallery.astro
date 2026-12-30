@@ -5,22 +5,37 @@ import MeetThePack from '../components/MeetThePack.astro';
 import CTASection from '../components/CTASection.astro';
 import { pack } from '../data/pack';
 
-// Add photos here as they come in; the grid grows on its own.
-// `wide: true` spans the full row. Drop files in public/assets/photos.
+// Add photos here as they come in; the wall grows on its own.
+// Drop files in public/assets/photos/gallery.
 const photos = [
-  { src: '/assets/photos/meet-taylor.jpg', alt: 'Taylor standing in a sunlit field with five dogs', wide: false },
-  { src: '/assets/photos/taylor-portrait.jpg', alt: 'Taylor smiling with two of her borzois', wide: false },
-  { src: '/assets/photos/the-dogs.jpg', alt: 'Five dogs of different breeds together on the grass', wide: true },
+  { src: '/assets/photos/gallery/group.webp', w: 900, h: 1353, alt: 'Taylor in a field at sunset with seven dogs' },
+  { src: '/assets/photos/gallery/2149.webp', w: 900, h: 1353, alt: 'A brindle shepherd sitting with a black shepherd behind' },
+  { src: '/assets/photos/gallery/2220.webp', w: 900, h: 599, alt: 'Taylor kissing a borzoi on the nose' },
+  { src: '/assets/photos/gallery/2138.webp', w: 900, h: 1353, alt: 'A yellow dog with its face in Taylor’s hands' },
+  { src: '/assets/photos/gallery/2198.webp', w: 900, h: 1352, alt: 'Taylor laughing with two dogs, in black and white' },
+  { src: '/assets/photos/gallery/2189.webp', w: 900, h: 1353, alt: 'Taylor nose to nose with a borzoi' },
+  { src: '/assets/photos/gallery/2301.webp', w: 900, h: 1352, alt: 'Taylor surrounded by three borzois' },
+  { src: '/assets/photos/gallery/2160.webp', w: 900, h: 1353, alt: 'Dogs following Taylor across a field' },
+  { src: '/assets/photos/gallery/2190.webp', w: 900, h: 599, alt: 'Three shepherds in tall grass' },
+  { src: '/assets/photos/gallery/2287.webp', w: 900, h: 1353, alt: 'Taylor hugging a borzoi, in black and white' },
+  { src: '/assets/photos/gallery/2078.webp', w: 900, h: 1350, alt: 'Seven dogs lined up in front of fall trees' },
+  { src: '/assets/photos/gallery/2176.webp', w: 900, h: 1353, alt: 'A borzoi smiling up at Taylor' },
+  { src: '/assets/photos/gallery/2281.webp', w: 900, h: 1353, alt: 'Taylor hugging two dogs in evening sun' },
+  { src: '/assets/photos/gallery/2116.webp', w: 900, h: 1353, alt: 'Taylor and the dogs heading for the trail' },
+  { src: '/assets/photos/gallery/2199.webp', w: 900, h: 599, alt: 'A black dog giving Taylor a kiss' },
+  { src: '/assets/photos/gallery/2145.webp', w: 900, h: 1353, alt: 'Taylor with a borzoi at sunset' },
+  { src: '/assets/photos/gallery/2084.webp', w: 900, h: 1353, alt: 'Taylor with her arm around a brindle shepherd' },
+  { src: '/assets/photos/gallery/2217.webp', w: 900, h: 1350, alt: 'Taylor cuddling a borzoi while a black dog looks on' },
 ];
 // Meet the Pack only shows dogs with a real photo.
 const realPack = pack.filter((d) => d.image);
 ---
 
 <BaseLayout title="Gallery" description="Real dogs and real days at Hound & Home in Ararat, Virginia.">
-  <PageHero title="The good dogs of Hound &amp; Home" intro="Every breed, every personality. More photos are on the way." />
+  <PageHero title="The good dogs of Hound &amp; Home" intro="Every breed, every personality, and a whole lot of tongues hanging out." />
   <section class="px-5 pt-14 sm:px-8 sm:pt-20">
-    <div class="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2">
-      {photos.map((p) => <img src={p.src} alt={p.alt} loading="lazy" class={`h-full w-full object-cover ${p.wide ? 'sm:col-span-2' : 'aspect-square'}`} />)}
+    <div class="mx-auto max-w-7xl columns-2 gap-3 sm:gap-5 lg:columns-3">
+      {photos.map((p) => <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" class="mb-3 h-auto w-full sm:mb-5" />)}
     </div>
   </section>
   {

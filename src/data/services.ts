@@ -9,6 +9,9 @@ export type ProgramStatus = 'live' | 'soon';
 
 export interface Program {
   slug: string;
+  /** photo in public/assets/photos, shown on the program page */
+  image: string;
+  imageAlt: string;
   name: string;
   pillar: 'play' | 'stay' | 'train';
   status: ProgramStatus;
@@ -63,6 +66,8 @@ export const programs: Program[] = [
   // -------------------------------------------------------------- STAY
   {
     slug: 'puppy-program-3-week',
+    image: '/assets/photos/young-shepherd.webp',
+    imageAlt: 'A young black shepherd lying in the grass',
     name: '3-Week Puppy Program',
     pillar: 'stay',
     status: 'live',
@@ -87,6 +92,8 @@ export const programs: Program[] = [
   },
   {
     slug: 'puppy-program-4-week',
+    image: '/assets/photos/young-dog.webp',
+    imageAlt: 'A young black shepherd looking at the camera',
     name: '4-Week Puppy Program',
     pillar: 'stay',
     status: 'live',
@@ -110,6 +117,8 @@ export const programs: Program[] = [
   },
   {
     slug: 'stay-and-train',
+    image: '/assets/photos/three-sitting.webp',
+    imageAlt: 'Three shepherds holding a sit and a down in a field',
     name: 'Stay & Train (3 / 4 / 6 Week)',
     pillar: 'stay',
     status: 'live',
@@ -134,6 +143,8 @@ export const programs: Program[] = [
   },
   {
     slug: 'behavioral-modification',
+    image: '/assets/photos/calm.webp',
+    imageAlt: 'Taylor with her eyes closed, hugging two dogs',
     name: 'Behavioral Modification Stay & Train',
     pillar: 'stay',
     status: 'live',
@@ -158,6 +169,8 @@ export const programs: Program[] = [
   },
   {
     slug: 'breeder-packages',
+    image: '/assets/photos/the-group.webp',
+    imageAlt: 'Seven dogs of different breeds posed together',
     name: 'Breeder Packages',
     pillar: 'stay',
     status: 'live',
@@ -181,6 +194,8 @@ export const programs: Program[] = [
   // -------------------------------------------------------------- TRAIN
   {
     slug: 'virtual-sessions',
+    image: '/assets/photos/good-listener.webp',
+    imageAlt: 'A borzoi looking up with its face in Taylor’s hand',
     name: 'Virtual One-on-One Sessions',
     pillar: 'train',
     status: 'live',
@@ -204,6 +219,8 @@ export const programs: Program[] = [
   // -------------------------------------------------------------- PLAY
   {
     slug: 'daycare',
+    image: '/assets/photos/field.webp',
+    imageAlt: 'Dogs exploring a green field with Taylor',
     name: 'Daycare',
     pillar: 'play',
     status: 'soon',
