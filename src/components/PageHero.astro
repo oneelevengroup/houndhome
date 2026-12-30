@@ -1,12 +1,26 @@
 ---
-interface Props { eyebrow?: string; title: string; intro?: string; align?: 'left' | 'center' }
-const { title, intro } = Astro.props;
+import HousePhoto from './HousePhoto.astro';
+interface Props { title: string; intro?: string; image?: string; imageAlt?: string; eyebrow?: string }
+const { title, intro, image, imageAlt = '' } = Astro.props;
 ---
 
-<section class="bg-sage-soft px-5 py-16 sm:px-8 sm:py-24">
-  <div class="mx-auto grid max-w-6xl items-end gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-    <h1 class="text-section text-teal">{title}</h1>
-    {intro && <p class="max-w-prose text-[1.125rem] text-ink/85">{intro}</p>}
-  </div>
-  <slot />
-</section>
+{
+  image ? (
+    <section class="overflow-hidden bg-sage-soft">
+      <div class="mx-auto grid max-w-7xl items-end gap-10 px-5 pt-14 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <div class="lg:self-center lg:pb-14">
+          <h1 class="text-section text-teal">{title}</h1>
+          {intro && <p class="mt-6 max-w-prose text-[1.125rem] text-ink/85">{intro}</p>}
+        </div>
+        <HousePhoto src={image} alt={imageAlt} eager={true} class="mx-auto aspect-square w-full max-w-[29rem]" />
+      </div>
+    </section>
+  ) : (
+    <section class="bg-sage-soft px-5 py-16 sm:px-8 sm:py-24">
+      <div class="mx-auto grid max-w-6xl items-end gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+        <h1 class="text-section text-teal">{title}</h1>
+        {intro && <p class="max-w-prose text-[1.125rem] text-ink/85">{intro}</p>}
+      </div>
+    </section>
+  )
+}

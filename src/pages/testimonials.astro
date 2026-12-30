@@ -8,7 +8,9 @@ const real = testimonials.filter((t) => !t.placeholder);
 ---
 
 <BaseLayout title="Testimonials" description="Stories from families who trusted Hound & Home with their dogs." noindex={real.length === 0}>
-  <PageHero title="From the families who’ve been here" intro={real.length ? undefined : 'We’re gathering stories from past clients now.'} />
+  <PageHero
+    image="/assets/photos/testimonials.webp"
+    imageAlt="Taylor cuddling a borzoi while a black dog offers a paw" title="From the families who’ve been here" intro={real.length ? undefined : 'We’re gathering stories from past clients now.'} />
   {
     real.length > 0 && (
       <section class="px-5 pt-16 sm:px-8 sm:pt-24">
