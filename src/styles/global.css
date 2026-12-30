@@ -163,7 +163,7 @@
   }
 
   .finder-option span {
-    @apply inline-block cursor-pointer rounded-full border border-teal/50 bg-white px-5 py-2.5 font-medium text-teal transition-colors duration-200;
+    @apply inline-block rounded-full border border-teal/50 bg-white px-5 py-2.5 font-medium text-teal transition-colors duration-200;
   }
   .finder-option span:hover {
     @apply border-teal bg-cream;
@@ -182,5 +182,29 @@
   .field input,
   .field textarea {
     @apply w-full rounded-lg border border-teal/45 bg-white px-4 py-3 text-ink;
+  }
+}
+
+/* Hound & Home cursor: the logo mark in a badge whose pointed corner is the
+   click point. Mouse users only. Text fields keep the normal typing cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url('/assets/brand/cursor.png') 2 2, auto;
+    cursor: -webkit-image-set(url('/assets/brand/cursor.png') 1x, url('/assets/brand/cursor@2x.png') 2x) 2 2, auto;
+    cursor: image-set(url('/assets/brand/cursor.png') 1x, url('/assets/brand/cursor@2x.png') 2x) 2 2, auto;
+  }
+  a,
+  button,
+  summary,
+  label,
+  .btn,
+  .finder-option span {
+    cursor: url('/assets/brand/cursor-link.png') 2 2, pointer;
+    cursor: -webkit-image-set(url('/assets/brand/cursor-link.png') 1x, url('/assets/brand/cursor-link@2x.png') 2x) 2 2, pointer;
+    cursor: image-set(url('/assets/brand/cursor-link.png') 1x, url('/assets/brand/cursor-link@2x.png') 2x) 2 2, pointer;
+  }
+  input:not([type='radio']),
+  textarea {
+    cursor: text;
   }
 }
